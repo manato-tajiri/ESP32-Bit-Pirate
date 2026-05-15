@@ -55,6 +55,9 @@ public:
                           uint8_t modulation = 2,    // 2 = OOK/ASK
                           bool packetMode    = true);
 
+    // Deinitialize RF module - stops TX, sets CS HIGH, GDO0 LOW
+    void deinitRfModule();
+
 private:
     bool    isConfigured_ = false;
     uint8_t sck_ = 0, miso_ = 0, mosi_ = 0, ss_ = 0;

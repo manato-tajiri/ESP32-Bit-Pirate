@@ -234,6 +234,8 @@ void SubGhzController::handleReplay(const TerminalCommand&) {
     }
 
     terminalView.println(okAll ? "SUBGHZ Replay Done without error.\n" : "SUBGHZ Replay: Done with errors.\n");
+
+    subGhzService.deinitRfModule();
 }
 
 /*
@@ -273,6 +275,8 @@ void SubGhzController::handleJam(const TerminalCommand&) {
     }
 
     terminalView.println("SUBGHZ Jam: Stopped by user.\n");
+
+    subGhzService.deinitRfModule();
 }
 
 /*
@@ -642,11 +646,13 @@ void SubGhzController::handleBruteforce() {
         char cc = terminalInput.readChar();
         if (cc == '\n' || cc == '\r') {
             terminalView.println("\nSUBGHZ BruteForce: Stopped by user.\n");
+            subGhzService.deinitRfModule();
             return;
         }
     }
 
     terminalView.println("\nSUBGHZ Bruteforce: Done.\n");
+    subGhzService.deinitRfModule();
 }
 
 /*
